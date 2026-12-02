@@ -34,6 +34,6 @@
 
 ## Watch out
 - **Stock:** on 2026-12-01 the Adafruit 8×AA holder and the Prusament filament were listed out of stock [F26][F30]. Pololu items were listed with backorders allowed [F22]. Order early or swap for equivalents.
-- **Encoder voltage:** the encoders need 3.5–20 V [F22], so power them from 5 V. Then **measure the A/B output with your multimeter** before connecting it to the UNO Q. If it reads ~5 V, add a resistor voltage divider. Check the UNO Q pinout for the safe input voltage.
+- **Encoder voltage:** the encoders need 3.5–20 V [F22], so power them from the UNO Q's 5 V pin. Their A/B outputs are then ~5 V. The UNO Q datasheet says its digital pins are 3.3 V logic but 5 V-tolerant as inputs, except D3, A0 and A1, so no voltage divider is needed on the pins in [schematic.html](schematic.html#pins).
 - **Driver current:** two motors in parallel stall at about 2 × 1.8 A = 3.6 A [F22], under the DRV8874's 4.4 A default limit [F25]. Still, cut power in code if the current-sense pin reads high for more than a second (author analysis).
 - **Old parts not needed now:** the TB6612 and 4×AA holder from the first plan are too weak for 4 motors and too low-voltage for 12 V motors.

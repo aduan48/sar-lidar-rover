@@ -52,18 +52,18 @@
 | From | To |
 |---|---|
 | DRV8874 (each) VIN / GND | motor battery + / − |
-| DRV8874 PMODE | set to **phase/enable** mode (see Pololu page [F25]) |
-| DRV8874 EN | MCU PWM pin (speed) |
-| DRV8874 PH | MCU pin (direction) |
-| DRV8874 SLEEP | MCU pin, high = awake (1.8–5.5 V logic [F25]) |
-| DRV8874 CS | MCU analog pin (current, ~1.1 V/A [F25]) |
+| DRV8874 PMODE | jumper to GND = **phase/enable** mode. It floats by default, which picks a different mode [F25] |
+| DRV8874 EN | D5 (left) / D6 (right), PWM = speed |
+| DRV8874 PH | D4 (left) / D7 (right), direction |
+| DRV8874 SLEEP | D9 on both, high = awake (1.8–5.5 V logic [F25]). At 3.3 V the current limit drops from 4.4 A to ~2.9 A |
+| DRV8874 CS | A2 (left) / A3 (right), current, ~1.1 V/A [F25] |
 | DRV8874 OUT1/OUT2 | both motors on that side, in parallel. Swap a pair's wires if one spins backwards |
-| Encoder Vcc / GND | 5 V / GND |
-| Encoder A/B | MCU interrupt pins (after checking voltage, see [PARTS.md](PARTS.md)) |
+| Encoder Vcc (blue) / GND (green) | UNO Q +5V / GND |
+| Encoder A/B (yellow/white) | LF D2/D8, LR D10/D11, RF D12/D13, RR D20/D21. 5 V-tolerant inputs per the UNO Q datasheet; avoid D3, A0, A1 |
 | BNO085 → Modulino Distance | Qwiic daisy chain into the UNO Q Qwiic port |
 | Lidar, webcam | USB into the hub |
 
-Check every pin against the official UNO Q pinout before you power on.
+Full pin map, wire colors, and a step-by-step build order: [schematic.html](schematic.html#pins).
 
 ## 5. Firmware (MCU sketch)
 - `drive(left, right)` and `stop()` via Bridge, as in the classic Arduino rover pattern.

@@ -15,7 +15,7 @@ USB-C PD power bank (board + lidar + camera),power,1 lidar,must,1,,,,any,,not ch
 AA NiMH batteries + charger,power,2 rover,must,8,,,,any,,not checked,
 M3 screw/nut/heat-set insert assortment,frame,2 rover,must,1,,,,any,,not checked,
 "Wire (22 AWG), jumpers, small breadboard, zip ties",electronics,2 rover,must,1,,,,any,,not checked,
-Resistors for encoder voltage dividers (only if encoder outputs are 5 V),electronics,2 rover,maybe,1,,,,any,,not checked,
+Resistors for encoder voltage dividers (not needed: UNO Q digital pins are 5 V-tolerant per datasheet),electronics,2 rover,optional,1,,,,any,,not checked,
 Adafruit nylon M2.5 standoff set (board mounting),frame,2 rover,optional,1,16.95,USD,16.95,Adafruit,https://www.adafruit.com/product/3299,F31,2026-12-01
 Wider-angle USB webcam (easier piloting than 55 deg),camera,2 rover,optional,1,,,,any,,not checked,
 "Second Arduino Modulino Distance (rear, for safe reversing in auto mode)",sensor,2 rover,optional,1,13.10,EUR,13.10,Arduino Store,https://store.arduino.cc/products/modulino-distance,F8,2026-12-01

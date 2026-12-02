@@ -45,14 +45,14 @@ td.n{text-align:right;white-space:nowrap}
 <body>
 <header class="band">
 <h1>Search-and-rescue lidar rover: layout and wiring</h1>
-<p>Three views of the 4-wheel rover: where each part sits, how tall the stack is, and how power and signals connect. Every dimension is in mm. Motor, battery and board sizes come from the makers' STEP models in <code>cad/vendor/</code>. The lidar, camera, hub and power bank are drawn approximately; measure your own before you print.</p>
+<p>Drawings of the 4-wheel rover: where each part sits, how tall the stack is, and exactly which wire goes where. New to this? Read top to bottom: the views show what you're building, then the wiring sections walk you through it one side at a time. Every dimension is in mm. Motor, battery and board sizes come from the makers' STEP models in <code>cad/vendor/</code>. The lidar, camera, hub and power bank are drawn approximately; measure your own before you print.</p>
 <div class="tb">
 <div><b>Deck</b>200 × 190 × 4 mm, PLA, ×2</div>
 <div><b>Wheelbase / track</b>120 / ~214 mm</div>
 <div><b>Ground clearance</b>~27 mm under motors</div>
 <div><b>Drawn</b>2026-12-01, v1 layout</div>
 </div>
-<nav class="scroll"><a href="#top-view">Top view</a><a href="#side-view">Side view</a><a href="#wiring">Wiring</a><a href="#sizes">Part sizes</a></nav>
+<nav class="scroll"><a href="#top-view">Top view</a><a href="#top-deck">Top deck</a><a href="#side-view">Side view</a><a href="#wiring">Wiring overview</a><a href="#driver">Wire one side</a><a href="#pins">Pin map</a><a href="#steps">Build order</a><a href="#sizes">Part sizes</a></nav>
 </header>
 
 <section class="band" id="top-view">
@@ -95,6 +95,40 @@ td.n{text-align:right;white-space:nowrap}
 </figure>
 </section>
 
+<section class="band" id="top-deck">
+<h2>Top view: top deck</h2>
+<p>The top deck holds everything that plugs into USB, plus the IMU. The IMU goes near the center, because that's where the rover turns. Cut two slots so the motor cables can come up from the bottom deck.</p>
+<figure>
+<svg viewBox="0 0 330 270" role="img" aria-label="Top view of the top deck: UNO Q at rear left, USB hub at front left, power bank at rear right, lidar mast in the center with the IMU beside it, camera at the front edge, two cable slots and four standoffs.">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width=".8">
+<rect x="60" y="40" width="200" height="190" rx="4" fill="var(--bg)" stroke-width="1.2"/>
+<circle cx="68" cy="48" r="3"/><circle cx="252" cy="48" r="3"/><circle cx="68" cy="222" r="3"/><circle cx="252" cy="222" r="3"/>
+<rect x="72" y="52" width="68.6" height="53.3" rx="2" class="g"/>
+<rect x="182" y="52" width="58" height="30" rx="2"/>
+<rect x="72" y="158" width="76" height="62" rx="4"/>
+<circle cx="160" cy="135" r="9" fill="currentColor" fill-opacity=".15"/>
+<rect x="178" y="122" width="26" height="28" class="g"/>
+<rect x="246" y="120" width="10" height="30" rx="1"/>
+<rect x="196" y="96" width="44" height="7" rx="3.5" stroke-dasharray="2 1.5"/><rect x="196" y="192" width="44" height="7" rx="3.5" stroke-dasharray="2 1.5"/>
+<path d="M276 135H312" marker-end="url(#a2)"/>
+<path d="M140.6 70H182" stroke-dasharray="3 2"/>
+</g>
+<text x="106" y="76" text-anchor="middle" class="gt">UNO Q</text><text x="106" y="85" text-anchor="middle" class="s">68.6 × 53.3</text>
+<text x="211" y="66" text-anchor="middle">USB-C hub</text><text x="211" y="74" text-anchor="middle" class="s">approx.</text>
+<text x="161" y="67" text-anchor="middle" class="s">USB-C</text>
+<text x="110" y="186" text-anchor="middle">power bank</text><text x="110" y="194" text-anchor="middle" class="s">approx.; strap down</text>
+<text x="160" y="120" text-anchor="middle">lidar mast</text>
+<text x="191" y="138" text-anchor="middle" class="gt">IMU</text>
+<text x="244" y="114" text-anchor="end">camera</text>
+<text x="218" y="91" text-anchor="middle" class="s">cable slot, left motors</text><text x="218" y="210" text-anchor="middle" class="s">cable slot, right motors</text>
+<text x="294" y="129" text-anchor="middle">FRONT</text>
+<text x="68" y="252" class="s">○ = M3 standoff, 40 mm, same spots on both decks</text>
+</svg>
+<figcaption>The UNO Q is drawn at its real size from the datasheet (68.58 × 53.34 mm, standard UNO hole pattern). Copy its mounting holes from <code>arduino-uno-q-simplified.step</code> in Onshape and use M2.5 nylon standoffs. Hub and power bank sizes are guesses; measure yours.</figcaption>
+</figure>
+</section>
+
 <section class="band" id="side-view">
 <h2>Side view: the stack</h2>
 <p>Motors hang below the bottom deck in their brackets. The top deck holds the electronics on standoffs. The lidar sits on a center mast so its scan plane clears everything on the rover.</p>
@@ -108,7 +142,7 @@ td.n{text-align:right;white-space:nowrap}
 <rect x="124" y="172" width="71" height="19"/>
 <path d="M68 151V191M252 151V191" stroke-dasharray="1.5 1.5"/>
 <rect x="60" y="147" width="200" height="4" fill="var(--bg)" stroke-width="1"/>
-<rect x="66" y="125" width="60" height="22"/><rect x="130" y="135" width="69" height="12" class="g"/><rect x="204" y="139" width="38" height="8"/>
+<rect x="72" y="125" width="76" height="22" stroke-dasharray="2 1.5"/><rect x="72" y="135" width="69" height="12" class="g" fill="var(--fill)"/><rect x="182" y="139" width="58" height="8"/>
 <rect x="246" y="127" width="14" height="20" transform="rotate(12 253 137)"/>
 <rect x="260" y="179" width="5" height="22" class="g"/>
 <rect x="154" y="75" width="12" height="72"/>
@@ -119,9 +153,9 @@ td.n{text-align:right;white-space:nowrap}
 <text x="160" y="40" text-anchor="middle">RPLIDAR A1</text><text x="160" y="48" text-anchor="middle" class="s">approx. size</text>
 <text x="34" y="48" class="gt">scan plane: keep clear</text>
 <text x="171" y="110">mast</text>
-<text x="96" y="122" text-anchor="middle">power bank</text>
-<text x="164" y="144" text-anchor="middle" class="gt">UNO Q</text>
-<text x="223" y="136" text-anchor="middle">hub</text>
+<text x="110" y="122" text-anchor="middle">power bank (behind)</text>
+<text x="106" y="144" text-anchor="middle" class="gt">UNO Q</text>
+<text x="211" y="136" text-anchor="middle">hub</text>
 <text x="268" y="132">camera</text><text x="268" y="139" class="s">tilted down</text>
 <text x="270" y="196" class="gt">Distance</text>
 <text x="160" y="186" text-anchor="middle" class="s">8×AA</text>
@@ -135,7 +169,7 @@ td.n{text-align:right;white-space:nowrap}
 </section>
 
 <section class="band" id="wiring">
-<h2>Wiring</h2>
+<h2>Wiring overview</h2>
 <p>Two separate power systems share one ground. The power bank runs the brain and the USB devices. The AA pack runs only the motors, so a stalled motor can't brown out the board.</p>
 <div class="key"><span style="--c:var(--pwr)">Motor power, 9.6–12 V</span><span style="--c:var(--sig)">Logic and data</span><span style="--c:currentColor">USB / ground</span></div>
 <figure>
@@ -174,8 +208,111 @@ td.n{text-align:right;white-space:nowrap}
 <text x="96" y="194" class="s pt">VIN</text><text x="248" y="194" class="s pt" text-anchor="middle">OUT1/2</text>
 <text x="12" y="112" class="s">common GND (battery − to UNO Q GND)</text>
 </svg>
-<figcaption>The blue line from the UNO Q to the right driver crosses the left driver's red supply line without a dot, which means no connection. Only the left side's encoder return is drawn; the right side is the same. Check every pin against the official UNO Q pinout before power-on, and check the encoder output voltage before connecting it to the MCU (see PARTS.md).</figcaption>
+<figcaption>The blue line from the UNO Q to the right driver crosses the left driver's red supply line without a dot, which means no connection. Only the left side's encoder return is drawn; the right side is the same. Exact pins are in the next sections.</figcaption>
 </figure>
+</section>
+
+<section class="band" id="driver">
+<h2>Wire one side, step by step</h2>
+<p>Each side of the rover is wired the same way: one DRV8874 driver controls the two motors on that side. Wire the <b>left side</b> first, test it, then copy it for the right side using the pins in the <a href="#pins">pin map</a>.</p>
+<div class="key"><span style="--c:var(--pwr)">Motor power</span><span style="--c:var(--sig)">Signal from the UNO Q</span><span style="--c:currentColor">Ground</span></div>
+<figure>
+<svg viewBox="0 0 400 200" role="img" aria-label="Left-side driver wiring: UNO Q D5 to EN, D4 to PH, D9 to SLEEP, A2 to CS, GND to GND; PMODE tied to GND; battery plus to VIN, battery minus to GND; OUT1 to both motors' red wires, OUT2 to both motors' black wires.">
+<g fill="var(--bg)" stroke="currentColor" stroke-width="1">
+<rect x="10" y="20" width="90" height="165" rx="3" class="g" stroke-width="1.3"/>
+<rect x="170" y="20" width="80" height="165" rx="3" class="p" stroke-width="1.3"/>
+<rect x="300" y="25" width="90" height="60" rx="3" class="p"/>
+<rect x="300" y="104" width="90" height="26" rx="3"/><rect x="300" y="146" width="90" height="26" rx="3"/>
+</g>
+<g fill="currentColor"><circle cx="100" cy="45" r="2"/><circle cx="100" cy="70" r="2"/><circle cx="100" cy="95" r="2"/><circle cx="100" cy="120" r="2"/><circle cx="100" cy="145" r="2"/>
+<circle cx="170" cy="45" r="2"/><circle cx="170" cy="70" r="2"/><circle cx="170" cy="95" r="2"/><circle cx="170" cy="120" r="2"/><circle cx="170" cy="145" r="2"/><circle cx="170" cy="168" r="2"/>
+<circle cx="250" cy="45" r="2"/><circle cx="250" cy="70" r="2"/><circle cx="250" cy="112" r="2"/><circle cx="250" cy="163" r="2"/></g>
+<g fill="none" stroke-width="1.2">
+<path d="M100 45H170M100 70H170M100 95H170M120 120H170" class="g"/><path d="M100 120H170" class="g"/>
+<path d="M100 145H170M170 168H158V145" stroke="currentColor"/>
+<path d="M250 45H300" class="p"/><path d="M250 70H300" stroke="currentColor"/>
+<path d="M250 112H300M275 112V153H300" class="p"/>
+<path d="M250 163H300M288 163V156a4 4 0 0 1 0-8V123H300" stroke="currentColor" stroke-dasharray="4 1.5"/>
+</g>
+<text x="55" y="14" text-anchor="middle" class="gt">UNO Q header</text><text x="210" y="14" text-anchor="middle" class="pt">DRV8874 (left)</text>
+<text x="94" y="48" text-anchor="end">D5 ~PWM</text><text x="94" y="73" text-anchor="end">D4</text><text x="94" y="98" text-anchor="end">D9</text><text x="94" y="123" text-anchor="end">A2</text><text x="94" y="148" text-anchor="end">GND</text>
+<text x="176" y="48">EN</text><text x="176" y="73">PH</text><text x="176" y="98">SLEEP</text><text x="176" y="123">CS</text><text x="176" y="148">GND</text><text x="176" y="171">PMODE</text>
+<text x="244" y="48" text-anchor="end">VIN</text><text x="244" y="73" text-anchor="end">GND</text><text x="244" y="115" text-anchor="end">OUT1</text><text x="244" y="166" text-anchor="end">OUT2</text>
+<text x="135" y="42" text-anchor="middle" class="s gt">speed</text><text x="135" y="67" text-anchor="middle" class="s gt">direction</text><text x="135" y="92" text-anchor="middle" class="s gt">on / off</text><text x="135" y="117" text-anchor="middle" class="s gt">current</text>
+<text x="164" y="195" text-anchor="middle" class="s">short jumper wire: PMODE → GND</text>
+<text x="345" y="44" text-anchor="middle" class="pt">8×AA pack</text><text x="345" y="54" text-anchor="middle" class="s">through its switch</text>
+<text x="306" y="48" class="s pt">+ (red)</text><text x="306" y="73" class="s">− (black)</text>
+<text x="345" y="120" text-anchor="middle">L-front motor</text><text x="345" y="162" text-anchor="middle">L-rear motor</text>
+<text x="295" y="109" text-anchor="end" class="s pt">red</text><text x="296" y="194" class="s">black wires (dashed)</text>
+</svg>
+<figcaption>Dots are pins. Both motors on a side share the driver: both red wires go to OUT1 and both black wires to OUT2. The dashed black-wire line hops over the red one without connecting. The driver's two GND pins are joined on the board, so wiring both of them also gives the battery and the UNO Q a shared ground.</figcaption>
+</figure>
+
+<h2 style="margin-top:28px">Encoder wires (one motor)</h2>
+<p>Each motor has a 6-wire cable. Red and black power the motor (above). The other four are the encoder, which counts wheel turns. Do this for all four motors; each one gets its own two UNO Q pins.</p>
+<figure>
+<svg viewBox="0 0 400 130" role="img" aria-label="Encoder wiring for the left-front motor: green to GND, blue to 5V, yellow to D2, white to D8.">
+<g fill="var(--bg)" stroke="currentColor" stroke-width="1"><rect x="10" y="12" width="100" height="106" rx="3"/><rect x="290" y="12" width="100" height="106" rx="3" class="g" stroke-width="1.3"/></g>
+<g stroke="currentColor" stroke-width=".6"><circle cx="100" cy="32" r="4" fill="#2e9b4a"/><circle cx="100" cy="54" r="4" fill="#2f6fe0"/><circle cx="100" cy="76" r="4" fill="#f2c318"/><circle cx="100" cy="98" r="4" fill="#ffffff"/></g>
+<g fill="none" stroke-width="1.2"><path d="M104 32H290" stroke="currentColor"/><path d="M104 54H290" class="p"/><path d="M104 76H290M104 98H290" class="g"/></g>
+<text x="18" y="35">green</text><text x="18" y="57">blue</text><text x="18" y="79">yellow</text><text x="18" y="101">white</text>
+<text x="60" y="35" class="s">GND</text><text x="60" y="57" class="s">Vcc</text><text x="60" y="79" class="s">A</text><text x="60" y="101" class="s">B</text>
+<text x="300" y="35">GND</text><text x="300" y="57">+5V</text><text x="300" y="79">D2</text><text x="300" y="101">D8</text>
+<text x="197" y="29" text-anchor="middle" class="s">ground</text><text x="197" y="51" text-anchor="middle" class="s pt">5 V power for the sensor</text><text x="197" y="73" text-anchor="middle" class="s gt">channel A pulses</text><text x="197" y="95" text-anchor="middle" class="s gt">channel B pulses</text>
+<text x="60" y="8" text-anchor="middle" class="s">L-front motor cable</text><text x="340" y="8" text-anchor="middle" class="s gt">UNO Q header</text>
+</svg>
+<figcaption>Shown for the left-front motor. The other three use the same colors with the pins in the pin map. Wire colors are from Pololu's product page. 5 V on these pins is OK: the UNO Q datasheet says its digital pins are 3.3 V logic but 5 V-tolerant as inputs, except D3, A0 and A1.</figcaption>
+</figure>
+</section>
+
+<section class="band" id="pins">
+<h2>Pin map: every wire</h2>
+<p>Print this and tick each row as you connect it. "Left" and "right" are as if you sit on the rover facing forward.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>✓</th><th>From</th><th>To</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>☐</td><td>UNO Q <b>D5</b></td><td>Left DRV8874 <b>EN</b></td><td>Left speed (PWM)</td></tr>
+<tr><td>☐</td><td>UNO Q <b>D4</b></td><td>Left DRV8874 <b>PH</b></td><td>Left direction</td></tr>
+<tr><td>☐</td><td>UNO Q <b>D6</b></td><td>Right DRV8874 <b>EN</b></td><td>Right speed (PWM)</td></tr>
+<tr><td>☐</td><td>UNO Q <b>D7</b></td><td>Right DRV8874 <b>PH</b></td><td>Right direction</td></tr>
+<tr><td>☐</td><td>UNO Q <b>D9</b></td><td><b>SLEEP</b> on both drivers</td><td>High = drivers on, low = both off. Your emergency stop</td></tr>
+<tr><td>☐</td><td>UNO Q <b>A2</b> / <b>A3</b></td><td>Left / right <b>CS</b></td><td>Motor current (~1.1 V per amp), for jam detection</td></tr>
+<tr><td>☐</td><td>Each driver <b>PMODE</b></td><td>That driver's <b>GND</b></td><td>Selects phase/enable mode. Left unconnected, the driver uses a different mode</td></tr>
+<tr><td>☐</td><td>Each driver logic <b>GND</b></td><td>UNO Q <b>GND</b></td><td>Shared ground</td></tr>
+<tr><td>☐</td><td>Battery <b>+</b> (after switch)</td><td><b>VIN</b> on both drivers</td><td>Motor power</td></tr>
+<tr><td>☐</td><td>Battery <b>−</b></td><td>Power-side <b>GND</b> on both drivers</td><td>Motor power return</td></tr>
+<tr><td>☐</td><td>Left driver <b>OUT1</b> / <b>OUT2</b></td><td>Red / black of L-front and L-rear</td><td>Drives both left motors</td></tr>
+<tr><td>☐</td><td>Right driver <b>OUT1</b> / <b>OUT2</b></td><td>Red / black of R-front and R-rear</td><td>Drives both right motors</td></tr>
+<tr><td>☐</td><td>All 4 encoders: blue / green</td><td>UNO Q <b>+5V</b> / <b>GND</b></td><td>Encoder power</td></tr>
+<tr><td>☐</td><td>L-front yellow / white</td><td><b>D2</b> / <b>D8</b></td><td>Encoder A / B</td></tr>
+<tr><td>☐</td><td>L-rear yellow / white</td><td><b>D10</b> / <b>D11</b></td><td>Encoder A / B</td></tr>
+<tr><td>☐</td><td>R-front yellow / white</td><td><b>D12</b> / <b>D13</b></td><td>Encoder A / B</td></tr>
+<tr><td>☐</td><td>R-rear yellow / white</td><td><b>D20</b> / <b>D21</b></td><td>Encoder A / B</td></tr>
+<tr><td>☐</td><td>UNO Q Qwiic port</td><td>BNO085 → Modulino Distance</td><td>Qwiic cable to the IMU, then a second cable from its other port to the distance sensor</td></tr>
+<tr><td>☐</td><td>Lidar USB adapter, camera</td><td>USB-C hub</td><td>Data + power</td></tr>
+<tr><td>☐</td><td>Power bank → hub PD input; hub → UNO Q</td><td>USB-C</td><td>Powers the board and everything on USB</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:14px"><b>Why these pins:</b> D4–D7 and D9 are outputs; D5 and D6 can do PWM (speed). The eight encoder pins each sit on a different STM32 interrupt line, so all of them can trigger interrupts at once. <b>Don't use</b> D3 (not 5 V-safe), A0/A1 (not 5 V-safe), or D0/D1 (serial). The pin choices are mine (from the datasheet tables); test each encoder with a short sketch before trusting it.</p>
+<p><b>Current limit:</b> with SLEEP driven at 3.3 V from D9, each driver limits current to about 2.9 A (Pololu: 4.4 A at 5 V, scaled down with the SLEEP voltage). That also keeps CS under 3.3 V, which is safe for A2/A3.</p>
+</section>
+
+<section class="band" id="steps">
+<h2>Build order and checks</h2>
+<table class="stack">
+<thead><tr><th>Step</th><th>Do this</th><th>Check before moving on</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Battery switch <b>off</b>, power bank unplugged. Solder the header pins onto both DRV8874 boards.</td><td>Shiny, cone-shaped solder joints, none touching each other</td></tr>
+<tr><td>2</td><td>Put the left driver on a breadboard. Add the PMODE → GND jumper and the five logic wires from the pin map.</td><td>Each wire matches its row; tick the boxes</td></tr>
+<tr><td>3</td><td>Connect <b>one</b> motor's red/black to OUT1/OUT2. Connect the battery to VIN/GND last.</td><td>Multimeter on continuity: battery + to GND must <b>not</b> beep; battery − to UNO Q GND <b>must</b> beep</td></tr>
+<tr><td>4</td><td>Plug in the power bank (board boots), then flip the battery switch on. Run a test sketch: SLEEP high, PH low, slow PWM on EN for 1 s.</td><td>Wheel off the ground spins slowly, then stops. Driver isn't hot</td></tr>
+<tr><td>5</td><td>Add the second left motor and both left encoders. Print the encoder count while turning the wheel by hand.</td><td>One full wheel turn ≈ 2,249 counts</td></tr>
+<tr><td>6</td><td>Repeat steps 2–5 for the right side with D6, D7, A3 and D12/D13/D20/D21.</td><td>All four wheels move forward on a "forward" command. If one spins backward, swap that motor's red and black</td></tr>
+<tr><td>7</td><td>Move everything from the breadboard to the rover. Plug in Qwiic, USB, and the hub.</td><td>Run step 4 again with all wheels in the air before driving on the floor</td></tr>
+</tbody>
+</table>
 </section>
 
 <section class="band" id="sizes">
@@ -195,6 +332,7 @@ td.n{text-align:right;white-space:nowrap}
 </tbody>
 </table>
 </div>
+<p style="margin-top:18px;font-size:15px;color:var(--mute)">Sources, accessed 2026-12-01: <a href="https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf">Arduino UNO Q datasheet</a> (modified 19/11/2026: pin map, 5 V tolerance, 68.58 × 53.34 mm board, Qwiic is 3.3 V on I2C4); <a href="https://www.pololu.com/product/4035">Pololu DRV8874 carrier</a> (pins, PMODE floats by default, current limit scales with SLEEP voltage); <a href="https://www.pololu.com/product/4865">Pololu 25D motor #4865</a> (wire colors, encoder 3.5–20 V, 2,248.86 counts per wheel turn).</p>
 </section>
 </body>
 </html>
