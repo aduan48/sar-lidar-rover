@@ -8,12 +8,14 @@ The goal isn't just "map a hallway." It's "map a space nobody can see into, and 
 
 **Status:** planning. Phase 1 (lidar system) next.
 
+**Project site:** https://aduan48.github.io/sar-lidar-rover/
+
 ## Guides
 | File | What's in it |
 |---|---|
 | [budget.csv](budget.csv) | Budget sheet: every part, qty, price, link, date checked. Opens in Excel/Sheets |
 | [GETTING-STARTED.md](docs/GETTING-STARTED.md) | Onshape, 3D-printing, and UNO Q tutorials, plus 2-week starter milestones |
-| [schematic.html](docs/schematic.html) | Top view, side view, and wiring diagram of the rover. **View it:** [Claude artifact](https://claude.ai/artifact/9NSVqSJVJp3f2V42oEGg5t) (private to the owner unless shared) or [rendered from GitHub](https://htmlpreview.github.io/?https://github.com/aduan48/sar-lidar-rover/blob/main/docs/schematic.html) |
+| [schematic.html](docs/schematic.html) | Top view, side view, and wiring diagram of the rover. **View it:** [Claude artifact](https://claude.ai/artifact/9NSVqSJVJp3f2V42oEGg5t) (private to the owner unless shared) or [on the project site](https://aduan48.github.io/sar-lidar-rover/docs/schematic.html) |
 | [cad/](cad/README.md) | Official 3D models (STEP/IGES) of the parts, ready to import into Onshape |
 | [PARTS.md](docs/PARTS.md) | What to buy beyond the UNO Q, with checked prices and links |
 | [HOW-LIDAR-WORKS.md](docs/HOW-LIDAR-WORKS.md) | How lidar measures distance, how scans become a map, what SLAM is |
