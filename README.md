@@ -12,11 +12,14 @@ The goal isn't just "map a hallway." It's "map a space nobody can see into, and 
 | File | What's in it |
 |---|---|
 | [budget.csv](budget.csv) | Budget sheet: every part, qty, price, link, date checked. Opens in Excel/Sheets |
+| [GETTING-STARTED.md](docs/GETTING-STARTED.md) | Onshape, 3D-printing, and UNO Q tutorials, plus 2-week starter milestones |
+| [schematic.html](docs/schematic.html) | Top view, side view, and wiring diagram of the rover (open in a browser) |
+| [cad/](cad/README.md) | Official 3D models (STEP/IGES) of the parts, ready to import into Onshape |
 | [PARTS.md](docs/PARTS.md) | What to buy beyond the UNO Q, with checked prices and links |
 | [HOW-LIDAR-WORKS.md](docs/HOW-LIDAR-WORKS.md) | How lidar measures distance, how scans become a map, what SLAM is |
 | [BUILD-GUIDE.md](docs/BUILD-GUIDE.md) | CAD frame design, power, wiring, firmware, the pilot app with live video + map, auto-explore mode, and a 16-week plan |
 | [UPGRADE-OSR.md](docs/UPGRADE-OSR.md) | Later upgrade: move the lidar system onto NASA JPL's 6-wheel Open Source Rover |
-| [RESOURCES.md](docs/RESOURCES.md) | Free courses, code, docs, and test standards to learn from |
+| [RESOURCES.md](docs/RESOURCES.md) | Free courses, code, docs, test standards, and Colby people and places to reach out to |
 
 ## Start here: the lidar system first
 You can build and test the whole lidar system **before the rover exists**. You only need the lidar, the UNO Q, the hub, and a power bank (phase 1 in [budget.csv](budget.csv)).

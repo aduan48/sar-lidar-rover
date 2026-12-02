@@ -32,7 +32,7 @@
 - **Lidar mast** in the center of the top deck, ~5 cm above everything else, so nothing blocks its 360° view.
 - **Camera** at the front, tilted a little down, behind the lidar's scan height or above it, never in its plane.
 - **Modulino Distance** at the front bumper, facing forward.
-- **Size:** about 200 × 160 mm per deck. If the bed is smaller, split each deck into two pieces joined with M3 screws.
+- **Size:** about 200 × 190 mm per deck. Each 25D motor with encoder is ~89 mm long plus the shaft (from Pololu's STEP model), so two facing motors need ~180 mm across. See [schematic.html](schematic.html). If the bed is smaller, split each deck into two pieces joined with M3 screws.
 - **Skid-steer tip:** keep the wheelbase (front-to-back) no longer than the track width (left-to-right), or it fights itself when turning.
 
 **CAD skills you'll practice, in order:**

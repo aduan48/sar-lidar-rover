@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rover Schematic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineering drawing set: calm, exact, nothing decorative.
+   IDEA: a printed drawing sheet with a title block, three views per sheet.
+   PICTURE: top view, side view, and wiring diagram, drawn in mm.
+   COLOUR and TYPE: drafting-paper white / ink navy, red for motor power, blue for logic; Barlow + Barlow Condensed.
+   LAYOUT: title block band, then one full-width figure per view, a notes table at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#0f1720);--ink:light-dark(#14263a,#dbe6f0);--mute:light-dark(#5a6b7c,#93a4b5);--line:light-dark(#c9d3dd,#2a3a4b);--fill:light-dark(#eef3f7,#18242f);--pwr:light-dark(#c8261b,#ff6b5e);--sig:light-dark(#1d5fd0,#6aa4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,5vw,48px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 26px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1.5px solid var(--ink);margin-top:20px}
+.tb div{padding:8px 12px;border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.tb b{display:block;font:500 13px "Barlow Condensed",sans-serif;color:var(--mute)}
+nav.scroll{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);font-weight:600;white-space:nowrap}
+figure{margin:0;border:1.5px solid var(--ink);background:var(--fill);padding:clamp(8px,2vw,20px)}
+figure svg{display:block;width:100%;height:auto;max-height:78vh;color:var(--ink)}
+figcaption{font-size:15px;color:var(--mute);padding-top:10px;max-width:80ch}
+svg text{font-family:"Barlow Condensed",sans-serif;font-size:6px;fill:currentColor}
+svg .s{font-size:5px;fill:var(--mute)}
+.p{stroke:var(--pwr)}.g{stroke:var(--sig)}.pt{fill:var(--pwr)}.gt{fill:var(--sig)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;margin:10px 0}
+.key span::before{content:"";display:inline-block;width:22px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 15px "Barlow Condensed",sans-serif}
+td.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<h1>Search-and-rescue lidar rover: layout and wiring</h1>
+<p>Three views of the 4-wheel rover: where each part sits, how tall the stack is, and how power and signals connect. Every dimension is in mm. Motor, battery and board sizes come from the makers' STEP models in <code>cad/vendor/</code>. The lidar, camera, hub and power bank are drawn approximately; measure your own before you print.</p>
+<div class="tb">
+<div><b>Deck</b>200 × 190 × 4 mm, PLA, ×2</div>
+<div><b>Wheelbase / track</b>120 / ~214 mm</div>
+<div><b>Ground clearance</b>~27 mm under motors</div>
+<div><b>Drawn</b>2026-12-01, v1 layout</div>
+</div>
+<nav class="scroll"><a href="#top-view">Top view</a><a href="#side-view">Side view</a><a href="#wiring">Wiring</a><a href="#sizes">Part sizes</a></nav>
+</header>
+
+<section class="band" id="top-view">
+<h2>Top view: bottom deck</h2>
+<p>Motors sit in facing pairs at the front and rear. The battery lies crosswise in the gap between them, which keeps the weight low and central. Each driver sits next to the motors it powers.</p>
+<figure>
+<svg viewBox="0 0 330 296" role="img" aria-label="Top view of the bottom deck: four motors in facing pairs at front and rear, battery crosswise in the middle, one driver per side, distance sensor at the front edge.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width=".8">
+<rect x="60" y="50" width="200" height="190" rx="4" fill="var(--bg)" stroke-width="1.2"/>
+<!-- wheels and shafts -->
+<rect x="60" y="24" width="80" height="10" rx="2" fill="currentColor" fill-opacity=".15"/><rect x="180" y="24" width="80" height="10" rx="2" fill="currentColor" fill-opacity=".15"/>
+<rect x="60" y="256" width="80" height="10" rx="2" fill="currentColor" fill-opacity=".15"/><rect x="180" y="256" width="80" height="10" rx="2" fill="currentColor" fill-opacity=".15"/>
+<path d="M100 34V54M220 34V54M100 236V256M220 236V256" stroke-dasharray="2 1.5"/>
+<!-- brackets + motors -->
+<rect x="85" y="50" width="30" height="6"/><rect x="205" y="50" width="30" height="6"/><rect x="85" y="234" width="30" height="6"/><rect x="205" y="234" width="30" height="6"/>
+<rect x="87.5" y="54" width="25" height="89" rx="3"/><rect x="207.5" y="54" width="25" height="89" rx="3"/>
+<rect x="87.5" y="147" width="25" height="89" rx="3"/><rect x="207.5" y="147" width="25" height="89" rx="3"/>
+<!-- battery, drivers, sensor -->
+<rect x="124.5" y="81.5" width="71" height="127" rx="2" stroke-width="1"/>
+<rect x="151" y="58" width="18" height="18" class="p"/><rect x="151" y="214" width="18" height="18" class="p"/>
+<rect x="260" y="123" width="6" height="44" class="g"/>
+<!-- dimensions -->
+<path d="M60 284H260M60 280V288M260 280V288M40 50V240M36 50H44M36 240H44M100 12H220M100 8V16M220 8V16" stroke-width=".5"/>
+<path d="M276 145H312" marker-end="url(#a)"/>
+</g>
+<text x="100" y="101" text-anchor="middle">L-rear</text><text x="220" y="101" text-anchor="middle">L-front</text>
+<text x="100" y="194" text-anchor="middle">R-rear</text><text x="220" y="194" text-anchor="middle">R-front</text>
+<text x="100" y="110" text-anchor="middle" class="s">25D 47:1</text><text x="220" y="110" text-anchor="middle" class="s">+ encoder</text>
+<text x="160" y="141" text-anchor="middle">8×AA pack</text><text x="160" y="149" text-anchor="middle" class="s">127 × 71 × 19</text><text x="160" y="156" text-anchor="middle" class="s">switch = motor kill</text>
+<text x="173" y="69" class="pt">DRV8874 L</text><text x="173" y="225" class="pt">DRV8874 R</text>
+<text x="294" y="139" text-anchor="middle">FRONT</text><text x="270" y="120" class="gt">Distance</text>
+<text x="100" y="21" text-anchor="middle" class="s">wheel 80 Ø × 10</text>
+<text x="160" y="9" text-anchor="middle" class="s">wheelbase 120</text>
+<text x="160" y="281" text-anchor="middle" class="s">200</text>
+<text x="34" y="147" text-anchor="middle" class="s" transform="rotate(-90 34 147)">190</text>
+<text x="85" y="100" text-anchor="end" class="s">~89</text>
+</svg>
+<figcaption>Left side is at the top of the drawing; the rover drives to the right. The two motors in each pair nearly meet in the middle (2 × ~89 mm in a 190 mm deck), so check the gap in your Onshape assembly before printing. Wheelbase (120) is shorter than track width (~214), so skid-steer turns stay easy.</figcaption>
+</figure>
+</section>
+
+<section class="band" id="side-view">
+<h2>Side view: the stack</h2>
+<p>Motors hang below the bottom deck in their brackets. The top deck holds the electronics on standoffs. The lidar sits on a center mast so its scan plane clears everything on the rover.</p>
+<figure>
+<svg viewBox="0 0 330 262" role="img" aria-label="Side view: wheels and motors under the bottom deck, battery on the bottom deck, top deck on standoffs with power bank, UNO Q and hub, lidar on a mast at least 50 mm above them, camera and distance sensor at the front.">
+<g fill="none" stroke="currentColor" stroke-width=".8">
+<path d="M20 250H310" stroke-width="1.2"/>
+<circle cx="100" cy="210" r="40" fill="currentColor" fill-opacity=".1"/><circle cx="220" cy="210" r="40" fill="currentColor" fill-opacity=".1"/>
+<circle cx="100" cy="210" r="12.5" stroke-dasharray="2 1.5"/><circle cx="220" cy="210" r="12.5" stroke-dasharray="2 1.5"/>
+<rect x="60" y="191" width="200" height="4" fill="var(--bg)" stroke-width="1"/>
+<rect x="124" y="172" width="71" height="19"/>
+<path d="M68 151V191M252 151V191" stroke-dasharray="1.5 1.5"/>
+<rect x="60" y="147" width="200" height="4" fill="var(--bg)" stroke-width="1"/>
+<rect x="66" y="125" width="60" height="22"/><rect x="130" y="135" width="69" height="12" class="g"/><rect x="204" y="139" width="38" height="8"/>
+<rect x="246" y="127" width="14" height="20" transform="rotate(12 253 137)"/>
+<rect x="260" y="179" width="5" height="22" class="g"/>
+<rect x="154" y="75" width="12" height="72"/>
+<rect x="112" y="20" width="96" height="55" rx="6" fill="currentColor" fill-opacity=".12" stroke-width="1"/>
+<path d="M30 52H300" class="g" stroke-dasharray="5 3"/>
+<path d="M290 125V75M286 125H294M286 75H294M18 250V20M14 250H22M14 20H22" stroke-width=".5"/>
+</g>
+<text x="160" y="40" text-anchor="middle">RPLIDAR A1</text><text x="160" y="48" text-anchor="middle" class="s">approx. size</text>
+<text x="34" y="48" class="gt">scan plane: keep clear</text>
+<text x="171" y="110">mast</text>
+<text x="96" y="122" text-anchor="middle">power bank</text>
+<text x="164" y="144" text-anchor="middle" class="gt">UNO Q</text>
+<text x="223" y="136" text-anchor="middle">hub</text>
+<text x="268" y="132">camera</text><text x="268" y="139" class="s">tilted down</text>
+<text x="270" y="196" class="gt">Distance</text>
+<text x="160" y="186" text-anchor="middle" class="s">8×AA</text>
+<text x="76" y="171" class="s">standoffs</text>
+<text x="295" y="103" class="s">≥ 50</text>
+<text x="25" y="140" class="s" transform="rotate(-90 25 140)">~230 overall</text>
+<text x="100" y="213" text-anchor="middle" class="s">motor</text>
+</svg>
+<figcaption>Heights: wheel axle 40, bottom deck at 55, top deck at 99 on 40 mm standoffs, lidar base at least 50 mm above the tallest part on the top deck. The camera and distance sensor stay below the scan plane, so the lidar never sees the rover itself.</figcaption>
+</figure>
+</section>
+
+<section class="band" id="wiring">
+<h2>Wiring</h2>
+<p>Two separate power systems share one ground. The power bank runs the brain and the USB devices. The AA pack runs only the motors, so a stalled motor can't brown out the board.</p>
+<div class="key"><span style="--c:var(--pwr)">Motor power, 9.6–12 V</span><span style="--c:var(--sig)">Logic and data</span><span style="--c:currentColor">USB / ground</span></div>
+<figure>
+<svg viewBox="0 0 360 270" role="img" aria-label="Wiring: power bank to USB-C hub, hub to lidar, camera and UNO Q; UNO Q Qwiic chain to BNO085 and distance sensor; 8xAA pack to two DRV8874 drivers, each driving two motors in parallel; UNO Q sends EN, PH, SLEEP and reads CS on each driver; encoders return to UNO Q; common ground between battery and UNO Q.">
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<g fill="var(--bg)" stroke="currentColor" stroke-width=".9">
+<rect x="10" y="15" width="80" height="28" rx="2"/><rect x="140" y="15" width="90" height="28" rx="2"/>
+<rect x="270" y="5" width="80" height="22" rx="2"/><rect x="270" y="35" width="80" height="22" rx="2"/>
+<rect x="140" y="85" width="90" height="60" rx="3" stroke-width="1.4"/>
+<rect x="270" y="85" width="80" height="22" rx="2" class="g"/><rect x="270" y="120" width="80" height="22" rx="2" class="g"/>
+<rect x="10" y="205" width="80" height="40" rx="2" class="p"/>
+<rect x="140" y="185" width="90" height="24" rx="2" class="p"/><rect x="140" y="230" width="90" height="24" rx="2" class="p"/>
+<rect x="270" y="185" width="80" height="24" rx="2"/><rect x="270" y="230" width="80" height="24" rx="2"/>
+</g>
+<g fill="none" stroke-width="1" marker-end="url(#b)">
+<path d="M90 29H139" stroke="currentColor"/><path d="M230 22H269M230 36L250 46H269" stroke="currentColor"/><path d="M185 43V84" stroke="currentColor"/>
+<path d="M230 96H269M310 107V119" class="g"/>
+<path d="M50 205V197H139M90 242H139" class="p"/><path d="M230 197H269M230 242H269" class="p"/>
+<path d="M185 145V184" class="g"/><path d="M140 135H122V236H139" class="g"/>
+<path d="M270 192H255V130H231" class="g" stroke-dasharray="3 2"/>
+</g>
+<path d="M20 245V258H8V115H139" fill="none" stroke="currentColor" stroke-width=".9" stroke-dasharray="1 2"/>
+<text x="50" y="27" text-anchor="middle">USB-C PD</text><text x="50" y="36" text-anchor="middle" class="s">power bank</text>
+<text x="185" y="27" text-anchor="middle">USB-C hub</text><text x="185" y="36" text-anchor="middle" class="s">8-in-1, PD pass-through</text>
+<text x="310" y="19" text-anchor="middle">RPLIDAR A1</text><text x="310" y="49" text-anchor="middle">C270 camera</text>
+<text x="185" y="106" text-anchor="middle" font-size="8">Arduino UNO Q</text><text x="185" y="116" text-anchor="middle" class="s">Linux: app, lidar, SLAM</text><text x="185" y="124" text-anchor="middle" class="s">MCU: PWM, encoders, stop</text>
+<text x="310" y="99" text-anchor="middle" class="gt">BNO085 IMU</text><text x="310" y="134" text-anchor="middle" class="gt">Modulino Distance</text>
+<text x="50" y="222" text-anchor="middle" class="pt">8×AA + switch</text><text x="50" y="232" text-anchor="middle" class="s">9.6 V NiMH / 12 V alk.</text>
+<text x="185" y="200" text-anchor="middle" class="pt">DRV8874 left</text><text x="185" y="245" text-anchor="middle" class="pt">DRV8874 right</text>
+<text x="310" y="196" text-anchor="middle">L-front + L-rear</text><text x="310" y="204" text-anchor="middle" class="s">in parallel</text>
+<text x="310" y="241" text-anchor="middle">R-front + R-rear</text><text x="310" y="249" text-anchor="middle" class="s">in parallel</text>
+<text x="115" y="24" text-anchor="middle" class="s">USB-C</text><text x="252" y="18" class="s">USB</text><text x="190" y="67" class="s">USB-C power</text>
+<text x="250" y="93" text-anchor="middle" class="s gt">Qwiic</text><text x="314" y="116" class="s gt">daisy chain</text>
+<text x="190" y="166" class="s gt">EN (PWM) · PH · SLEEP · CS</text><text x="102" y="160" class="s gt" text-anchor="middle">same 4,</text><text x="102" y="167" class="s gt" text-anchor="middle">right side</text>
+<text x="265" y="160" class="s gt" transform="rotate(-90 265 160)">encoders A/B ×4</text>
+<text x="96" y="194" class="s pt">VIN</text><text x="248" y="194" class="s pt" text-anchor="middle">OUT1/2</text>
+<text x="12" y="112" class="s">common GND (battery − to UNO Q GND)</text>
+</svg>
+<figcaption>The blue line from the UNO Q to the right driver crosses the left driver's red supply line without a dot, which means no connection. Only the left side's encoder return is drawn; the right side is the same. Check every pin against the official UNO Q pinout before power-on, and check the encoder output voltage before connecting it to the MCU (see PARTS.md).</figcaption>
+</figure>
+</section>
+
+<section class="band" id="sizes">
+<h2>Part sizes used in the drawings</h2>
+<p>Sizes measured from the bounding box of each maker's STEP model. They include connectors and shafts, so they run a little larger than the bare part.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Part</th><th>Size (mm)</th><th>Model file</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>25D 47:1 gearmotor + encoder</td><td class="n">25 Ø × 101</td><td><code>pololu-25d-gearmotor-47to1-encoder.step</code></td><td>Length includes the shaft; the body is about 89</td></tr>
+<tr><td>8×AA holder</td><td class="n">127 × 71 × 19</td><td><code>adafruit-875-8xAA-holder.step</code></td><td>Switch faces up so you can reach it</td></tr>
+<tr><td>DRV8874 carrier</td><td class="n">18 × 18 × 9</td><td><code>pololu-drv8874-carrier.step</code></td><td>With headers</td></tr>
+<tr><td>BNO085 IMU</td><td class="n">28 × 26 × 9</td><td><code>adafruit-4754-bno085.step</code></td><td>Mount flat, near the rover's center</td></tr>
+<tr><td>Modulino Distance</td><td class="n">44 × 33 × 6</td><td><code>arduino-modulino-distance.step</code></td><td>Datasheet board: 41 × 25.4, M3 holes 32 × 16 apart</td></tr>
+<tr><td>Wheel</td><td class="n">80 Ø × 10</td><td><code>pololu-wheel-dimensions.pdf</code></td><td>No 3D model; draw a cylinder</td></tr>
+<tr><td>RPLIDAR A1, camera, hub, power bank</td><td class="n">approx.</td><td><code>slamtec-rplidar-a1m8.igs</code> (lidar only)</td><td>Measure the rest with calipers</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</body>
+</html>
